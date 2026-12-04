@@ -387,7 +387,7 @@ se deja la auditoría ni el análisis para el final.
 | Sáb 5 | F1 y F2 | Balance; hipótesis de la actividad 6 registradas; M1 y M2 con pruebas y traza a mano; si te inclinas por A, prueba de instalación de Sacramento |
 | Dom 6 | F3 | Perfiles de suelo, AWC, unidades, M4a y M4b |
 | Lun 7 | F4; empieza F5 | **Decides A o B**; auditoría cerrada; rangos fijados (con M3 si A) y V1 corriendo |
-| Mar 8 | F5 y F6 | 8 calibraciones; Nash |
+| Mar 8 | F5 y F6 | 8 calibraciones (9 con A); Nash |
 | Mié 9 | F7 y firmas de F8 | Módulo hecho: A (M3 calibrado, comparación M1–M2–M3, actividad 5) o B (curvas θ(ψ) y K(θ), flujo saturado) |
 | Jue 10 | F8 y F9 | Tres episodios; sensibilidad y equifinalidad |
 | Vie 11 | F9 y F10 | Comparación y contraste de hipótesis; se congela el código; borrador del informe |
@@ -411,8 +411,8 @@ parámetros en vez de 8.
 | Hipótesis escritas después del resultado | Se pierde la evidencia de 3B.2 | Commit de la hipótesis antes de cada corrida |
 | Error del agente que no vimos | Verificación ≤ 2.9 | F4 con una sesión independiente y tus verificaciones a mano |
 | Cuaderno de predicciones solo en el navegador | Se pierde si se borra el navegador | Un solo navegador; exportar cada día a `temp/` |
-| SoilGrids bloqueado desde el contenedor (probado el 4 dic) | Sin AWC ni módulo B | Descarga en tu PC el día 1 |
-| Sin Ks medido ni piezometría en la cuenca | Actividades 2 y 3 con supuestos | Función de pedotransferencia documentada, dos parametrizaciones (D16), rangos citados de Ks y Sy y su sensibilidad |
+| SoilGrids bloqueado desde el contenedor (probado el 4 dic) | Sin AWC (y sin módulo B) | Descarga en tu PC el día 1 |
+| Sin Ks medido ni piezometría en la cuenca (si B) | Actividades 2 y 3 con supuestos | Función de pedotransferencia documentada, dos parametrizaciones (D16), rangos citados de Ks y Sy y su sensibilidad |
 | Sacramento no instala o no expone flujos (si A) | Sin M3 o sin diagnósticos | Prueba de instalación el fin de semana; decidir el lunes 7; instrumentar o documentar el límite |
 | Andrea no conoce el código del núcleo (o el de Sacramento, si A) | Falla la modificación en vivo | Repaso conjunto del código antes del jueves 10 |
 | 10 días en vez de 14 (se corrió uno) | Menos tiempo para interpretar | Orden de recorte de la sección 5 |

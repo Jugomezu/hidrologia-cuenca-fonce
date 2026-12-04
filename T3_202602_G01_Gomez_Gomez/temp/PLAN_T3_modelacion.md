@@ -7,6 +7,9 @@ Entrega: domingo 13 de diciembre de 2026, 11:59 p. m. (Classroom) · Sustentaci�
 > (https://carlosdhoyos.github.io/cursos/hidrologia/tarea-3-202602.html), el handoff del proyecto y el repositorio.
 > Nada está calculado: las cifras de la sección 2 son revisión de inventario o vienen de productos ya hechos en las tareas 1 y 2.
 > Las decisiones de la sección 3 son de Juan; cada una trae una recomendación.
+>
+> **Actualizado el 4 de diciembre:** Juan eligió el módulo B (suelos y flujo subsuperficial). Cambian D1, D9, las decisiones
+> D16 a D19, F0, F2, F3, F7, el cronograma (se corrió un día) y los riesgos.
 
 ## 1. Lo que pide la tarea
 
@@ -27,7 +30,7 @@ si está bien analizado.
 | Nash | Cascada de Nash acoplada a la respuesta rápida de M2 (n, k) | Núcleo |
 | Actividades 1 y 4 de 6.0A | Suelos y AWC; HBV con dos parametrizaciones físicas | Núcleo |
 | Módulo A | Sacramento SAC-SMA (implementación existente) + actividad 5 | Opcional (1 de 3) |
-| Módulo B | Suelos y flujo subsuperficial (actividades 2, 3 y 6) | Opcional (1 de 3) |
+| Módulo B | Suelos y flujo subsuperficial (actividades 2, 3 y 6) | **Elegido (Juan, 4 dic)** |
 | Módulo C | SCS-CN + hidrograma triangular con 3 tormentas de la IDF de la T2 | Opcional (1 de 3) |
 | M5 | Distribuido con tránsito por el DEM | Bono: hasta +0.3 si el informe saca ≥ 3.0 |
 
@@ -41,7 +44,7 @@ V4 (secos→húmedos) con M2; y M2 calibrado con KGE en A, evaluado en B. El mue
 | Interpretación física e hipótesis | 30 % | F1, F2, F3, F7, F8, F9 (hipótesis en todas) |
 | Verificación y auditoría | 20 % | F2, F3, F4 |
 | Calibración, validación, firmas y equifinalidad | 15 % | F5, F8, F9 |
-| Hidrogramas unitarios y eventos | 10 % | F6, F7 |
+| Hidrogramas unitarios y eventos | 10 % | F6, F8 (episodios) |
 | Datos y balance hídrico | 10 % | F1 |
 | Reproducibilidad y entrega | 10 % | F0, F10 |
 | Comunicación y transparencia en IA | 5 % | F10 (y bitácora desde F0) |
@@ -93,12 +96,12 @@ resultados de la auditoría y tablas proceso–ecuación–código.
 | CHIRPS diaria de cuenca | Columna `Precipitacion` del archivo de CAMELS-COL | Contraste, no forzante | Le faltan los mismos 530 días que a Q (fila omitida): no sirve como forzante continuo sin descargarla aparte |
 | Exclusiones de PL | `Analisis_De_Cuenca/scripts/07_pluviometros_dhime.py` (tabla `EXCLUSIONES`) | QC de la PL diaria | Decididas en la T1 a escala mensual |
 | DEM ALOS 12 m | `Analisis_De_Cuenca/data/dem/dem_fonce_alos_12m.tif` (32 MB) | Mapas de unidades, pendientes, M5 | Listo |
-| Subcuencas anidadas | `Analisis_De_Cuenca/out/shp_fonce/cuencas_fonce.shp` | Unidades alternativas de M4; subcuenca pequeña para el módulo C | Mérida 1 559.58, Nemizaque 627.76, Puente Llano 606.32, Puente Cabra 182.71, Puente Arco 164.69 km² |
-| Coberturas | `Analisis_De_Cuenca/data/mapbiomas/colombia_coverage_2022_fonce.tif` | CN (módulo C), interpretación | Listo |
-| Suelos | `07_CAMELS_COL_Soil_characteristics.csv` | Contexto | Solo órdenes: Inceptisoles 43.5 %, Andisoles 29.7 %, Entisoles 17.6 %, Molisoles 7.2 %. **Faltan propiedades hidráulicas por capa (SoilGrids)** |
+| Subcuencas anidadas | `Analisis_De_Cuenca/out/shp_fonce/cuencas_fonce.shp` | Unidades alternativas de M4 | Mérida 1 559.58, Nemizaque 627.76, Puente Llano 606.32, Puente Cabra 182.71, Puente Arco 164.69 km² |
+| Coberturas | `Analisis_De_Cuenca/data/mapbiomas/colombia_coverage_2022_fonce.tif` | Interpretación (raíces, profundidad efectiva) | Listo |
+| Suelos | `07_CAMELS_COL_Soil_characteristics.csv` | Contexto | Solo órdenes: Inceptisoles 43.5 %, Andisoles 29.7 %, Entisoles 17.6 %, Molisoles 7.2 %. **Faltan textura, densidad aparente, carbono orgánico y retención por capa (SoilGrids)**: los usan F3 y el módulo B |
+| Geología (SGC 2023) | `Analisis_De_Cuenca/out/geologia_sgc_fonce_unidades.csv` | Supuestos de Ks y Sy de la actividad 3 | Listo: shales con yeso, cherts y calizas 39.2 %, cuarzoarenitas 16.2 %, metamórficas 11.9 %, capas rojas 7.7 % del área |
 | Flujo base | `Analisis_De_Cuenca/scripts/16c_flujo_base.py`, `out/flujo_base_bfi.csv` | Firma BFI (6.1) | Lyne–Hollick con la receta de Ladson et al. (2013): BFI 0.595 en 1998–2022 |
 | Tiempos de concentración | `Analisis_De_Cuenca/out/tiempos_concentracion.csv` | Contraste de n·k de Nash | Listo |
-| IDF, hietogramas de bloques alternos e hidrogramas NRCS (punto 2 de la T2, Denver) | `T2_.../productos/punto2/parametros_idf.csv`, `hietogramas_bloques_alternos.csv`, `codigo/punto2/05e_hidrogramas_nrcs.py` | Módulo C | Listos. La IDF es de otro sitio: se usa como tormenta ilustrativa y se declara |
 | Verificador de entrega | `T2_.../codigo/verificar_entrega.py` | F0 y F10 | Hay que adaptarlo a la estructura de la T3 |
 | Plantilla LaTeX del informe | `T2_.../anexos/informe_latex/` | F10 | Lista |
 
@@ -112,7 +115,7 @@ Las de hoy bloquean el arranque. Cada una se anota en `anexos`/`ia` según la es
 | # | Decisión | Opciones | Recomiendo | Cuándo |
 |---|---|---|---|---|
 | D0 | Dónde vive la T3 en Git | (a) repositorio nuevo y privado solo para la T3; (b) carpeta en este repo y al final extraer su historia | **(a)**. El `.git` de este repo pesa 914 MB (T1 y T2 con datos) y el ZIP tiene que llevar el `.git` completo. Con (b) la extracción reescribe los commits y cambian los hashes que citemos | Hoy |
-| D1 | Módulo | A, B o C | **C**: reutiliza la IDF, los bloques alternos y el código NRCS de la T2; no pide datos nuevos. A exige instalar Fortran o R para Sacramento y suma una calibración. B es la mejor opción si prefieren profundizar en suelos | Hoy |
+| D1 | Módulo | A, B o C | **Decidida (Juan, 4 dic): B**, suelos y flujo subsuperficial. Yo había recomendado C | — |
 | D2 | Reparto con Andrea | Quién responde por qué | Lo deciden ustedes. Ojo: los dos tienen que poder modificar en vivo cualquier rutina | Hoy |
 | D3 | Lluvia diaria de cuenca | (a) P̄ = (PI + PL)/2, tu regla de la T2; (b) solo PI; (c) CHIRPS | **(a)**, con PI y PL como contraste. Pide descargar IMERG diaria (GEE, en tu PC) y la PL diaria 2001–2022 de las 7 estaciones (DHIME). Respaldo si una descarga falla: CHIRPS diaria por GEE | Hoy (las descargas tardan) |
 | D4 | Lluvia por unidad en M4 | (a) repartir la P̄ diaria de cuenca con las fracciones espaciales diarias de IMERG; (b) IMERG por unidad sin escalar | **(a)**: la suma ponderada por área da exactamente la P̄ de M2, así que pasar los parámetros de M2 a M4a aísla el efecto de la distribución espacial | Día 2 |
@@ -120,14 +123,17 @@ Las de hoy bloquean el arranque. Cada una se anota en `anexos`/`ia` según la es
 | D6 | Periodo y bloques | Calentamiento 1998; A = 1999–2010 y B = 2011–2022, u otra partición | **1998–2022** (periodo común con IMERG y la ETo). La partición la eliges tú; B carga los huecos de 2014, 2015 y 2022 | Día 4 |
 | D7 | Años húmedos y secos (V3, V4) | Terciles de la P anual | Terciles de la misma P que fuerza el modelo; el tercil medio se simula pero no entra en las métricas | Día 4 |
 | D8 | Unidades de M4 | (a) las 6 regiones de Voronoi de la T2; (b) subcuencas incrementales; (c) 3 franjas de altura | **(a)**: ya tienen ETo propia y cubren 1 598–3 128 m | Día 2 |
-| D9 | Suelos y AWC | (a) capas de retención de agua de SoilGrids (θ a capacidad de campo y a marchitez; Turek et al. 2023; confirmar en F3 que cubren la cuenca); (b) función de pedotransferencia desde textura; profundidad 0–100 o 0–200 cm | **(a)**, con la profundidad que justifiques por raíces | Día 2 |
+| D9 | Suelos y AWC | (a) capas de retención de agua de SoilGrids (θ a 330 y 15 000 cm de succión; Turek et al. 2023; confirmar en F3 los nombres de las capas y que cubren la cuenca); (b) θ de la curva de van Genuchten de D16; profundidad 0–100 o 0–200 cm | **(a)**, con la profundidad que justifiques por raíces; (b) sirve de contraste. El enunciado no fija las succiones: la capacidad de campo es «una condición operacional de drenaje» y la que elijas se justifica | Día 3 |
 | D10 | Multiplicador de ETp | Calibrarlo (un parámetro más) o fijarlo en 1 | Decídelo con el balance de F1: con P̄ la ET necesaria (1 043) es menor que la ETo (1 170); con PL (1 220) no lo es | Día 3 |
 | D11 | Optimizador y métricas | Evolución diferencial (SciPy), presupuesto, semillas; desplazamiento del log-NSE | Evolución diferencial con semilla fija y todas las semillas reportadas; desplazamiento declarado | Día 4 |
 | D12 | Equifinalidad | Tamaño de muestra (≥ 2 000) y umbral (p. ej. NSE ≥ óptimo − 0.05) | 10 000 por hipercubo latino; el umbral lo justificas tú | Día 7 |
 | D13 | Nash: n y k | (a) de crecidas observadas (tp = (n−1)k, tiempo medio n·k); (b) calibrar solo n y k en A con HBV fijo | (a) primero, (b) como contraste | Día 5 |
 | D14 | Segunda configuración del análisis profundo | M1, M3, M4a o M4b | **M4b**: conecta suelos, heterogeneidad y almacenamiento | Día 6 |
 | D15 | Los tres episodios | Subida de crecida, recesión larga, transición seco–húmedo | Los eliges con los datos (sin huecos de Q) | Día 6 |
-| D16 | Módulo C: dónde | Puente Arco (164.69 km²), Puente Cabra (182.71 km²) o la cuenca hipotética de 100 km² | Una subcuenca real pequeña; CN con MapBiomas y grupo hidrológico del suelo | Día 5 |
+| D16 | Parametrización de θ(ψ) y K(θ) (actividad 2) | (a) van Genuchten–Mualem con parámetros de Rosetta, función de pedotransferencia desde arena, limo, arcilla y densidad aparente de SoilGrids (paquete `rosetta-soil`); (b) van Genuchten con los parámetros medios por clase textural de Carsel y Parrish (1988), los del laboratorio 11; (c) Saxton y Rawls (2006), desde textura y materia orgánica | **(a)**, con (b) como contraste y la diferencia como incertidumbre. (c) no da parámetros de van Genuchten, que es la forma que usa el enunciado. Ojo: Ks no puede salir solo de la clase textural sin justificar la función | Día 3 |
+| D17 | Perfiles que se comparan (actividades 1 y 2) | Al menos dos, con su variación en profundidad: p. ej. la región de Voronoi más alta (3 128 m) y la más baja (1 598 m), o los órdenes de suelo más contrastantes (Andisoles e Inceptisoles) | Los dos extremos de altura, si los datos de SoilGrids muestran que difieren; si la cuenca sale homogénea, el enunciado pide un perfil hipotético contrastante, marcado como tal | Día 3 |
+| D18 | Ejemplo de flujo saturado (actividad 3) | (a) supuestos explícitos de Ks y Sy según la geología de la T1, enlazados a una recesión observada (volumen drenado → descenso del nivel con ΔV ≈ Sy·A·Δh); (b) ejemplo genérico | **(a)**: lo amarra a San Gil. No hay piezometría: los rangos de Ks y Sy salen de literatura citada y se ve la sensibilidad | Día 6 |
+| D19 | Contraste del exceso de infiltración (actividad 6) | Comparar la Ks de los perfiles con (a) intensidades de IMERG de 30 min; (b) solo lluvia diaria | **(a)**: la IMERG de 30 min ya se baja para armar el día local (D5). Se declara que una celda de ~10 km suaviza la intensidad | Día 6 |
 
 Ya decididas en tareas anteriores (se mantienen salvo que digas otra cosa): área 2 098.85 km²; ETo = Penman–Monteith (FAO-56)
 de la T2, nunca la ETP de CAMELS-COL; año calendario; días en hora local; no se rellenan faltantes; BFI con Lyne–Hollick (Ladson).
@@ -155,8 +161,9 @@ Cubre: reproducibilidad y entrega (10 %), registros de IA (3B.4).
   módulo, comandos, semillas, fuentes) y adaptar `verificar_entrega.py` a la estructura de la T3.
 - `temp/` dentro de la carpeta (no va al ZIP, nunca se borra). Ojo: todo lo que entre al historial de Git sí va en el
   `.git` del ZIP; lo que sea solo para ti no se versiona.
-- Lanzar descargas: IMERG diaria (GEE, tu PC), PL diaria 2001–2022 de las 7 estaciones (DHIME con Claude in Chrome),
-  SoilGrids por capas (prueba de acceso desde el contenedor; si no, tu PC).
+- Lanzar descargas: IMERG de 30 min agregada a día local (GEE, tu PC), PL diaria 2001–2022 de las 7 estaciones (DHIME con
+  Claude in Chrome) y SoilGrids por capas hasta 2 m: arena, limo, arcilla, densidad aparente, carbono orgánico y retención
+  a 330 y 15 000 cm. SoilGrids va en tu PC: desde el contenedor `files.isric.org` está bloqueado (probado el 4 dic).
 - Copiar a `datos/` los insumos de la T1 y la T2 con su origen (archivo y commit) y su SHA-256 (riesgo 7 de 3B.3).
 
 Preguntas de control: ¿por qué el ZIP lleva el `.git`? ¿Qué no puede entrar al historial?
@@ -181,6 +188,8 @@ Preguntas de control: ¿por qué no se rellena Q con ceros? ¿Qué pasa con la E
 
 Cubre: 3.1, 3.2, 3A, 3.6; verificación (20 %); laboratorios 1, 2 y 4.
 
+- Antes de la primera corrida de HBV: hipótesis de la actividad 6 (módulo B) en `hipotesis/`, con commit. El enunciado
+  pide formularlas antes de simular.
 - Arquitectura de 3A.1: la función de un paso no lee Q observado; el optimizador llama al mismo simulador que la
   validación; se guardan todos los estados y flujos diarios.
 - M1 con las ecuaciones del enunciado (W, E, q, S). M2 sin rutina de nieve. Sin recortes silenciosos tipo max(0, …).
@@ -201,7 +210,8 @@ caudal en un día sin lluvia?
 Cubre: 3.4, actividades 1 y 4 de 6.0A; mapas de unidades y capacidades; laboratorios 10, 11 y 12.
 
 - Actividad 1: perfiles o mapas de textura y retención con fuente, unidades, profundidad e incertidumbre;
-  AWCᵢ = Σ(θCC − θPMP)·Δz por unidad. Distinguir agua disponible de almacenamiento total.
+  AWCᵢ = Σ(θCC − θPMP)·Δz por unidad. Distinguir agua disponible de almacenamiento total. Comparar al menos dos perfiles
+  representativos con su variación en profundidad (D17); son los mismos que usa el módulo B.
 - Unidades según D8, con mapa y áreas que suman 2 098.85 km². P y ETp por unidad (D4).
 - M4a: los 6 parámetros compartidos. M4b: FCᵢ = λ·AWCᵢ con factores globales; no calibrar cada parámetro por unidad.
 - Prueba: unidades idénticas reproducen M2.
@@ -254,16 +264,27 @@ Cubre: 4.1; hidrogramas unitarios y eventos (10 %); laboratorio 6.
 
 Verificas a mano: un peso w_j integrado.
 
-### F7 — Módulo elegido (días 5–6, ~6 h)
+### F7 — Módulo B: suelos y flujo subsuperficial (días 6–7, ~6 h)
 
-Si D1 = C (4.2, laboratorios 7 y 8): tres tormentas contrastantes por bloques alternos de la IDF de la T2 (variar
-periodo de retorno, duración o posición del pico; ilustrativas porque la IDF es de Denver); CN justificado por grupo
-hidrológico y cobertura; Ia = 0.2S, Pe, Qp = 2A·Pe/(3.6·Tb), Tb = 2.67·Tp; condición seca y húmeda; por qué no escala a
-2 098 km²; sin calibración extra. Verificas a mano una tormenta completa.
+Cubre las actividades 2, 3 y 6 de 6.0A; cuenta en interpretación física (30 %). **No pide calibraciones nuevas**: el
+enunciado dice que estas actividades no requieren calibraciones adicionales. Recalibrar con FC fijado desde la AWC no es
+del módulo B; la comparación entre FCᵢ físicos y FC homogéneo es del núcleo (M4b, F9).
 
-Si D1 = B: actividades 2, 3 y 6 de 6.0A (curvas θ(ψ) y K(θ) con parametrización documentada; ejemplo de flujo saturado;
-hipótesis sobre mecanismos de escorrentía). Si D1 = A: Sacramento existente con versión, ecuaciones, estados y rangos,
-más V1 y la actividad 5.
+- Actividad 2 (laboratorio 10): curvas θ(ψ) y K(θ) de van Genuchten–Mualem para los perfiles de D17, con la
+  parametrización de D16 documentada. Comparar retención y conductividad a igual succión y a igual saturación efectiva.
+  Comprobar que los θ de la curva a 330 y 15 000 cm cuadran con los mapas de retención usados para la AWC de F3.
+- Actividad 3: ejemplo de flujo saturado con dos cargas hidráulicas: j = −Ks·∇H, Q = Ks·A·ΔH/L, velocidad de Darcy
+  frente a velocidad en los poros (j/nₑ), y cambio de almacenamiento de un acuífero libre ΔV ≈ Sy·A·Δh. Supuestos de D18,
+  con unidades y sensibilidad a Ks y Sy. Preguntas: por qué el flujo sigue la carga y no solo la pendiente del terreno;
+  conexión río–acuífero, recarga retardada y recesión.
+- Actividad 6: las hipótesis registradas en F2 se contrastan con lo que dan F8 y F9: cuándo domina el exceso de
+  infiltración y cuándo el de saturación (D19; estados SM/FC antes de las crecidas); si puede haber flujo preferencial en
+  arcillas; por qué sigue saliendo agua sin lluvia (tanque L, recesiones, BFI); qué observaciones de humedad, piezometría
+  o conductividad las pondrían a prueba. Un modelo diario no identifica sin ambigüedad mecanismos de menos de un día: se dice.
+
+Verificas a mano: un punto de θ(ψ) y uno de K(Se) en Excel, y el ejemplo de la actividad 3 completo.
+Preguntas de control: ¿por qué un suelo más húmedo puede transmitir menos agua que otro más seco? ¿Por qué PERC no es Ks?
+¿De qué tanque y de qué mecanismo físico sale el caudal en enero?
 
 ### F8 — Dinámica del almacenamiento y firmas (días 6–7, ~8 h)
 
@@ -311,21 +332,21 @@ Cubre: comunicación e IA (5 %), reproducibilidad (10 %) y la sustentación (13 
 - Sustentación: presentación de 10 min; ensayo cronometrado; «modo jurado» con modificaciones en vivo (cambiar el orden de
   ET y drenaje, agregar un flujo) prediciendo antes el efecto; repasar los laboratorios por si piden uno en vivo.
 
-## 5. Cronograma (hoy jueves 3; 11 días contando hoy)
+## 5. Cronograma (actualizado el viernes 4; 10 días contando hoy)
 
-El enunciado sugiere 14 días; tenemos 11. No se deja la auditoría ni el análisis para el final.
+El plan arrancó un día tarde: el jueves 3 no hubo decisiones ni descargas. El enunciado sugiere 14 días; quedan 10. No
+se deja la auditoría ni el análisis para el final.
 
 | Día | Trabajo | Hito |
 |---|---|---|
-| Jue 3 | F0 y F1 | Decisiones D0–D5; descargas en cola; balance |
-| Vie 4 | F2 | M1 y M2 con pruebas y traza a mano |
-| Sáb 5 | F3 | Unidades, AWC, M4a y M4b |
-| Dom 6 | F4; empieza F5 | Auditoría cerrada; rangos y V1 corriendo |
-| Lun 7 | F5 y F6 | 8 calibraciones; Nash |
-| Mar 8 | F7 y firmas de F8 | Módulo hecho |
-| Mié 9 | F8 | Análisis profundo de los tres episodios |
-| Jue 10 | F9 | Sensibilidad, equifinalidad, comparación; se congela el código |
-| Vie 11 | F10 | Borrador completo del informe |
+| Vie 4 | F0 y F1 | D0, D2, D3 y D5 decididas; descargas de IMERG, PL y SoilGrids en cola |
+| Sáb 5 | F1 y F2 | Balance; hipótesis de la actividad 6 registradas; M1 y M2 con pruebas y traza a mano |
+| Dom 6 | F3 | Perfiles de suelo, AWC, unidades, M4a y M4b |
+| Lun 7 | F4; empieza F5 | Auditoría cerrada; rangos fijados y V1 corriendo |
+| Mar 8 | F5 y F6 | 8 calibraciones; Nash |
+| Mié 9 | F7 y firmas de F8 | Curvas θ(ψ) y K(θ); ejemplo de flujo saturado |
+| Jue 10 | F8 y F9 | Tres episodios; sensibilidad y equifinalidad |
+| Vie 11 | F9 y F10 | Comparación y contraste de hipótesis; se congela el código; borrador del informe |
 | Sáb 12 | F10 | Informe final, presentación, ZIP probado desde cero |
 | Dom 13 | Margen | Entrega antes de las 11:59 p. m. |
 
@@ -346,10 +367,10 @@ parámetros en vez de 8.
 | Hipótesis escritas después del resultado | Se pierde la evidencia de 3B.2 | Commit de la hipótesis antes de cada corrida |
 | Error del agente que no vimos | Verificación ≤ 2.9 | F4 con una sesión independiente y tus verificaciones a mano |
 | Cuaderno de predicciones solo en el navegador | Se pierde si se borra el navegador | Un solo navegador; exportar cada día a `temp/` |
-| SoilGrids bloqueado desde el contenedor | Sin AWC | Descarga en tu PC |
-| IDF de Denver para el módulo C | Tormentas no locales | Se declaran ilustrativas, como pide el enunciado |
+| SoilGrids bloqueado desde el contenedor (probado el 4 dic) | Sin AWC ni módulo B | Descarga en tu PC el día 1 |
+| Sin Ks medido ni piezometría en la cuenca | Actividades 2 y 3 con supuestos | Función de pedotransferencia documentada, dos parametrizaciones (D16), rangos citados de Ks y Sy y su sensibilidad |
 | Andrea no conoce el código del núcleo | Falla la modificación en vivo | Repaso conjunto del código antes del jueves 10 |
-| 11 días en vez de 14 | Calidad de la interpretación | Orden de recorte de la sección 5 |
+| 10 días en vez de 14 (se corrió uno) | Menos tiempo para interpretar | Orden de recorte de la sección 5 |
 
 ## 7. Qué hace la IA y qué hacen ustedes (3B.1)
 
@@ -369,6 +390,8 @@ Se citan solo las que se lean; cada una con DOI o enlace verificado en F10.
   manual NWS de SAC-SMA.
 - Suelos y ET: Richards (1931); van Genuchten (1980); Allen et al. (1998, FAO-56); Poggio et al. (2021, SoilGrids 2.0);
   Turek et al. (2023); Carsel y Parrish (1988).
+- Candidatas para el módulo B, por verificar: Zhang y Schaap (2017, Rosetta3); Saxton y Rawls (2006); una fuente de
+  rangos de Ks y Sy por litología para la actividad 3.
 - Escorrentía: Nash (1957); USDA-NRCS (2004, NEH 630 cap. 10); USDA-NRCS (2025, NEH 630); Chow, Maidment y Mays (1988).
 - Evaluación: Klemeš (1986); Gupta et al. (2009); Beven y Freer (2001).
 - Optimización: Storn y Price (1997); documentación de `scipy.optimize.differential_evolution`.
